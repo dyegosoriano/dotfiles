@@ -3,3 +3,5 @@
 # Edit freely. Regenerate with: ai-jail --clean --init
 
 command = ["bash"]
+deny_paths = ["backup/"]
+
