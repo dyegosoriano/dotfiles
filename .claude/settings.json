@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(grep * backup/bash_history*)",
+      "Bash(grep * backup/fish_history*)",
+      "Bash(cat *backup/bash_history*)",
+      "Bash(cat *backup/fish_history*)",
+      "Write(./backup/bash_history)",
+      "Write(./backup/fish_history)",
+      "Read(./backup/bash_history)",
+      "Read(./backup/fish_history)",
+      "Edit(./backup/bash_history)",
+      "Edit(./backup/fish_history)",
+      "Write(./backup/**)",
+      "Read(./backup/**)",
+      "Edit(./backup/**)"
+    ]
+  }
+}
