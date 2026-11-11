@@ -8,6 +8,13 @@ case $- in
       *) return;;
 esac
 
+# Use GCR's SSH agent without replacing an agent forwarded by SSH.
+if [ -z "${SSH_AUTH_SOCK:-}" ]; then
+    gcr_ssh_auth_sock="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/gcr/ssh"
+    [ -S "$gcr_ssh_auth_sock" ] && export SSH_AUTH_SOCK="$gcr_ssh_auth_sock"
+    unset gcr_ssh_auth_sock
+fi
+
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
 HISTCONTROL=ignoreboth

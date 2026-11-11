@@ -1,3 +1,10 @@
+# Use GCR's SSH agent without replacing an agent forwarded by SSH.
+if [[ -z "${SSH_AUTH_SOCK:-}" ]]; then
+  gcr_ssh_auth_sock="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/gcr/ssh"
+  [[ -S "$gcr_ssh_auth_sock" ]] && export SSH_AUTH_SOCK="$gcr_ssh_auth_sock"
+  unset gcr_ssh_auth_sock
+fi
+
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 eval "$(fzf --zsh)"
@@ -41,3 +48,5 @@ export FZF_TMUX_OPTS=" -p90%,70% "
 ccm() {
   git diff | cody chat --stdin -m "Write a commit message for this diff"
 }
+
+. "$HOME/.local/share/../bin/env"
