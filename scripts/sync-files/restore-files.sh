@@ -1,9 +1,9 @@
 #!/bin/bash
 
 DEST="/mnt/SSD-4TB/Backup/XPS-9300/"
+SSH_KEY="$HOME/.ssh/xps-9300"
 HOST="r2-d2.local"
 USER="soriano"
-SSH_KEY="$HOME/.ssh/xps-9300"
 
 SRC="/home/soriano/Documentos/restore/"
 
