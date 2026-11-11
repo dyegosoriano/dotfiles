@@ -1,5 +1,9 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# Evita warnings de timeout em diretórios grandes (padrão: 30ms / 500ms)
+command_timeout = 1000
+scan_timeout = 100
+
 format = """
 [](surface0)\
 $os\
@@ -29,33 +33,22 @@ $line_break$character"""
 palette = 'catppuccin_mocha'
 
 [palettes.gruvbox_dark]
+color_yellow = '#d79921'
+color_orange = '#d65d0e'
+color_purple = '#b16286'
+color_green = '#98971a'
+color_blue = '#458588'
+color_aqua = '#689d6a'
+color_red = '#cc241d'
 color_fg0 = '#fbf1c7'
 color_bg1 = '#3c3836'
 color_bg3 = '#665c54'
-color_blue = '#458588'
-color_aqua = '#689d6a'
-color_green = '#98971a'
-color_orange = '#d65d0e'
-color_purple = '#b16286'
-color_red = '#cc241d'
-color_yellow = '#d79921'
 
 [palettes.catppuccin_mocha]
 rosewater = "#f5e0dc"
 flamingo = "#f2cdcd"
-pink = "#f5c2e7"
-orange = "#cba6f7"
-red = "#f38ba8"
-maroon = "#eba0ac"
-peach = "#fab387"
-yellow = "#f9e2af"
-green = "#a6e3a1"
-teal = "#94e2d5"
-sky = "#89dceb"
 sapphire = "#74c7ec"
-blue = "#89b4fa"
 lavender = "#b4befe"
-text = "#cdd6f4"
 subtext1 = "#bac2de"
 subtext0 = "#a6adc8"
 overlay2 = "#9399b2"
@@ -64,9 +57,20 @@ overlay0 = "#6c7086"
 surface2 = "#585b70"
 surface1 = "#45475a"
 surface0 = "#313244"
-base = "#1e1e2e"
+orange = "#cba6f7"
+maroon = "#eba0ac"
+yellow = "#f9e2af"
 mantle = "#181825"
 crust = "#11111b"
+peach = "#fab387"
+green = "#a6e3a1"
+base = "#1e1e2e"
+pink = "#f5c2e7"
+teal = "#94e2d5"
+blue = "#89b4fa"
+text = "#cdd6f4"
+red = "#f38ba8"
+sky = "#89dceb"
 
 [line_break]
 disabled = true  # Evita quebra de linha entre prompts
@@ -108,85 +112,85 @@ SUSE = ""
 Mint = "󰣭"
 
 [username]
-show_always = true
 style_user = "bg:surface0 fg:text"
 style_root = "bg:surface0 fg:text"
 format = '[ $user ]($style)'
+show_always = true
 
 [directory]
 style = "fg:mantle bg:peach"
 format = "[ $path ]($style)"
-truncation_length = 3
 truncation_symbol = "…/"
+truncation_length = 3
 
 [directory.substitutions]
 "Documents" = "󰈙 "
 "Downloads" = " "
-"Music" = "󰝚 "
-"Pictures" = " "
 "Developer" = "󰲋 "
+"Pictures" = " "
+"Music" = "󰝚 "
 
 [git_branch]
-symbol = ""
-style = "bg:teal"
 format = '[[ $symbol $branch ](fg:base bg:green)]($style)'
+style = "bg:teal"
+symbol = ""
 
 [git_status]
-style = "bg:teal"
 format = '[[($all_status$ahead_behind )](fg:base bg:green)]($style)'
+style = "bg:teal"
 
 [nodejs]
-symbol = ""
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = ""
 
 [c]
-symbol = " "
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = " "
 
 [rust]
-symbol = ""
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = ""
 
 [golang]
-symbol = ""
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = ""
 
 [php]
-symbol = ""
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = ""
 
 [java]
-symbol = " "
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = " "
 
 [kotlin]
-symbol = ""
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = ""
 
 [haskell]
-symbol = ""
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = ""
 
 [python]
-symbol = ""
-style = "bg:teal"
 format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+style = "bg:teal"
+symbol = ""
 
 [docker_context]
-symbol = ""
-style = "bg:mantle"
 format = '[[ $symbol( $context) ](fg:#83a598 bg:color_bg3)]($style)'
+style = "bg:mantle"
+symbol = ""
 
 [time]
-disabled = false
+format = '[[  $time ](fg:mantle bg:purple)]($style)'
 time_format = "%R"
 style = "bg:peach"
-format = '[[  $time ](fg:mantle bg:purple)]($style)'
+disabled = false
