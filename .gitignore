@@ -2,9 +2,9 @@ shell/fish/fish_variables
 utils/fonts/.uuid
 shell/fish/conf.d
 peers.json
+.pi/todos/
 examples
 backup
-
 node_modules
 sessions
 dist
