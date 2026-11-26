@@ -29,7 +29,7 @@ return {
       },
       window = {
         auto_expand_width = false,
-        position = "right",
+        position = "left",
         mappings = {},
         width = 30,
       },
