@@ -9,7 +9,6 @@ format = """
 $os\
 $username\
 [](bg:peach fg:surface0)\
-$directory\
 [](fg:peach bg:green)\
 $git_branch\
 $git_status\
